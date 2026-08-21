@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ctt-analog-recorder"
+version = "1.0.0"
+description = "CTT Analog Recorder — Phase-domain audio recording via Riemann zeros."
+readme = "README.md"
+license = {text = "MIT with Commercial Exception"}
+authors = [{name = "Américo Simões", email = "amexsimoes@gmail.com"}]
+keywords = ["audio", "phase-domain", "riemann", "recording"]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "sounddevice>=0.4", "soundfile>=0.12"]
+
+[project.urls]
+Homepage = "https://github.com/SimoesCTT/ctt-analog-recorder"
+Repository = "https://github.com/SimoesCTT/ctt-analog-recorder"

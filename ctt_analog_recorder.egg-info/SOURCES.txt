@@ -1,0 +1,10 @@
+LICENSE
+README.md
+pyproject.toml
+ctt_analog_recorder/__init__.py
+ctt_analog_recorder/cttrecorder.py
+ctt_analog_recorder.egg-info/PKG-INFO
+ctt_analog_recorder.egg-info/SOURCES.txt
+ctt_analog_recorder.egg-info/dependency_links.txt
+ctt_analog_recorder.egg-info/requires.txt
+ctt_analog_recorder.egg-info/top_level.txt
