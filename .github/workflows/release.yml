@@ -1,0 +1,20 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build source tarball
+        run: |
+          mkdir -p dist
+          git archive --format=tar.gz --prefix="Analog-CTT-Audio-Recorder-${GITHUB_REF_NAME}/" -o "dist/Analog-CTT-Audio-Recorder-${GITHUB_REF_NAME}.tar.gz" HEAD
+          ls -l dist
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.tar.gz
+          generate_release_notes: true
