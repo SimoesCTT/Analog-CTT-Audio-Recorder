@@ -1,0 +1,26 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Byte-compile package
+        run: python -m compileall -q ctt_analog_recorder
+      - name: Validate pyproject.toml
+        run: python -c "import tomllib; tomllib.load(open('pyproject.toml','rb')); print('pyproject.toml OK')"
+      - name: Run tests if present
+        run: |
+          if [ -d tests ] || ls test_*.py >/dev/null 2>&1; then
+            pip install pytest
+            python -m pytest -q
+          else
+            echo "No tests in repository; compile check only."
+          fi
